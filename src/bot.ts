@@ -101,12 +101,11 @@ export async function handleTelegramUpdate(
       const greeting = firstName ? `Welcome, ${firstName}!` : 'Welcome!';
 
       if (state.phase === 'before') {
-        const startsIn = formatDayCount(state.daysUntilStart ?? 0, 'day', 'days');
         await sendWithBlockedCheck(
           store,
           telegram,
           chatId,
-          `${greeting} You're registered for the ${CHALLENGE_NAME} (${CHALLENGE_GOAL_ETB.toLocaleString('en-US')} ETB goal).\n\nThe challenge starts on December 1, 2026, and your first message arrives at 8:00 AM Addis Ababa time that morning (${startsIn} left).`,
+          `${greeting} You're registered for the ${CHALLENGE_NAME}.\nGoal = ${CHALLENGE_GOAL_ETB.toLocaleString('en-US')} ETB in 3 months\nStarts Dec 1 at 8:00 AM Addis time\nLet's get it.`,
           miniAppUrl,
         );
         return;
@@ -117,7 +116,7 @@ export async function handleTelegramUpdate(
           store,
           telegram,
           chatId,
-          `${greeting} The ${CHALLENGE_NAME} (${CHALLENGE_RANGE_DISPLAY}) has finished. All 90 days are complete—open the counter to view the final summary.`,
+          `${greeting} The ${CHALLENGE_NAME} (${CHALLENGE_RANGE_DISPLAY}) is complete. Open the counter to view the summary.`,
           miniAppUrl,
         );
         return;
@@ -129,7 +128,7 @@ export async function handleTelegramUpdate(
           store,
           telegram,
           chatId,
-          `${greeting} You're active on Day ${currentDay} of ${CHALLENGE_TOTAL_DAYS}. Daily reminders arrive at 8:00 AM Addis Ababa time—use /today anytime to re-read today's message.`,
+          `${greeting} You're active on Day ${currentDay} of ${CHALLENGE_TOTAL_DAYS}.\nGoal = ${CHALLENGE_GOAL_ETB.toLocaleString('en-US')} ETB in 3 months\nUse /today anytime for today's message.`,
           miniAppUrl,
         );
         return;
@@ -139,7 +138,7 @@ export async function handleTelegramUpdate(
         store,
         telegram,
         chatId,
-        `${greeting} You're in for the ${CHALLENGE_NAME} (${CHALLENGE_GOAL_ETB.toLocaleString('en-US')} ETB goal). Daily messages arrive at 8:00 AM Addis Ababa time. Here is today's message:`,
+        `${greeting} You're registered for the ${CHALLENGE_NAME}.\nGoal = ${CHALLENGE_GOAL_ETB.toLocaleString('en-US')} ETB in 3 months\nHere is today's message — let's get it:`,
         null,
       );
 

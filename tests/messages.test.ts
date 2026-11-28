@@ -85,11 +85,12 @@ test('messages.json has exactly 90 unique valid messages', () => {
       `Day ${day} exceeds ${MAX_LENGTH} chars (${rendered.length}): ${rendered}`,
     );
 
-    // Emoji limit check
+    // Emoji-free check
     const emojiCount = countEmojis(rendered);
-    assert.ok(
-      emojiCount <= 1,
-      `Day ${day} has ${emojiCount} emojis (max 1): ${rendered}`,
+    assert.equal(
+      emojiCount,
+      0,
+      `Day ${day} has ${emojiCount} emoji(s) (must be 0): ${rendered}`,
     );
 
     // Uniqueness checks

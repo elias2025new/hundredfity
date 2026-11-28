@@ -137,8 +137,10 @@ test('/start and /today before Dec 1 send no day message and register user', asy
   assert.equal(sub.last_sent_day, null);
 
   assert.equal(sent.length, 1);
-  assert.match(sent[0]!.text, /December 1, 2026/);
-  assert.match(sent[0]!.text, /8:00 AM Addis Ababa/);
+  assert.match(sent[0]!.text, /Welcome, Abebe!/);
+  assert.match(sent[0]!.text, /150,000 ETB in 3 months/);
+  assert.match(sent[0]!.text, /Starts Dec 1 at 8:00 AM Addis time/);
+  assert.match(sent[0]!.text, /Let's get it\./);
   assert.equal(sent[0]!.replyMarkup?.inline_keyboard[0]?.[0]?.text, 'Open Counter');
 
   await handleTelegramUpdate(
