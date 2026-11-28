@@ -428,15 +428,6 @@ body {
   color: var(--muted);
 }
 
-.screen-footer {
-  margin-top: auto;
-  padding-top: 4px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
