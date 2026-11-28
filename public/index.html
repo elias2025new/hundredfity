@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>90 Day Challenge — 150,000 ETB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <main class="shell" aria-live="polite">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20h16" />
+              <path d="M6 16v-5" />
+              <path d="M12 16V7" />
+              <path d="M18 16v-8" />
+            </svg>
+          </span>
+          <span class="brand-title">90 DAY CHALLENGE</span>
+        </div>
+
+        <div class="topbar-meta">
+          <span id="dev-badge" class="pill pill-dev" hidden>SIM</span>
+          <span class="pill pill-clock" title="Current time in Addis Ababa (UTC+3)">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span id="addis-clock">EAT --:--</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- PHASE 1: BEFORE START (before Dec 1, 2026) -->
+      <section id="view-before" class="phase-view" hidden>
+        <div class="card hero-card">
+          <div class="eyebrow">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 10h18" />
+            </svg>
+            <span>UPCOMING LAUNCH</span>
+          </div>
+
+          <div class="countdown-number-row">
+            <span id="before-days-num" class="display-xl">--</span>
+            <span id="before-days-unit" class="display-unit">days</span>
+          </div>
+
+          <h1 id="before-headline" class="phase-headline">Challenge starts in -- days</h1>
+
+          <p class="start-datetime">
+            December 1, 2026 at 8:00 AM Addis Ababa time
+          </p>
+        </div>
+
+        <div class="card ledger-card">
+          <div class="ledger-item">
+            <span class="ledger-label">90-Day Goal</span>
+            <span class="ledger-value">150,000 ETB</span>
+          </div>
+          <div class="ledger-divider" aria-hidden="true"></div>
+          <div class="ledger-item">
+            <span class="ledger-label">Window</span>
+            <span class="ledger-value">Dec 1 – Feb 28</span>
+          </div>
+        </div>
+
+        <div class="card calm-card">
+          <div class="card-header-row">
+            <svg class="icon-sm accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <h2 class="card-title">Get ready</h2>
+          </div>
+          <p class="calm-copy">
+            Your first daily message arrives at 8:00 AM Addis Ababa time on December 1.
+            Clear your priorities, pick one primary income focus, and prepare to show up daily for 90 days.
+          </p>
+        </div>
+      </section>
+
+      <!-- PHASE 2: ACTIVE (Dec 1, 2026 - Feb 28, 2027) -->
+      <section id="view-active" class="phase-view" hidden>
+        <div id="started-banner" class="launch-banner" role="status" hidden>
+          <span class="launch-dot" aria-hidden="true"></span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          <span class="launch-banner-text">The challenge has started</span>
+        </div>
+
+        <div class="card hero-card">
+          <div class="hero-top-row">
+            <span class="eyebrow-plain">ACTIVE RUN · ADDIS ABABA</span>
+            <span id="active-date-label" class="mono-date">2026-12-01</span>
+          </div>
+
+          <h1 id="active-day-title" class="display-day">Day 1 of 90</h1>
+
+          <div class="days-left-row">
+            <span id="active-days-left" class="days-left-pill">89 days left</span>
+            <span id="active-percent-label" class="percent-label">1.1% elapsed</span>
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="90-day challenge progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="1"
+            id="progress-bar-track"
+          >
+            <div id="progress-bar-fill" class="progress-fill"></div>
+          </div>
+
+          <div class="progress-endpoints">
+            <span>Dec 1, 2026</span>
+            <span>Feb 28, 2027</span>
+          </div>
+        </div>
+
+        <div class="card ledger-card">
+          <div class="ledger-item">
+            <span class="ledger-label">Goal</span>
+            <span class="ledger-value">150,000 ETB</span>
+          </div>
+          <div class="ledger-divider" aria-hidden="true"></div>
+          <div class="ledger-item">
+            <span class="ledger-label">Daily average needed</span>
+            <span class="ledger-value">~1,667 ETB/day</span>
+          </div>
+        </div>
+
+        <article class="card message-card">
+          <div class="card-header-row">
+            <svg class="icon-sm accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <h2 class="card-title">Today's message</h2>
+          </div>
+          <p id="today-message-text" class="message-body"></p>
+        </article>
+      </section>
+
+      <!-- PHASE 3: COMPLETE (after Feb 28, 2027) -->
+      <section id="view-complete" class="phase-view" hidden>
+        <div class="card hero-card">
+          <div class="eyebrow">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>DEC 1, 2026 – FEB 28, 2027</span>
+          </div>
+
+          <h1 class="display-day">Challenge complete</h1>
+          <p class="complete-sub">90 of 90 days finished · 100%</p>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="card ledger-card">
+          <div class="ledger-item">
+            <span class="ledger-label">Challenge Goal</span>
+            <span class="ledger-value">150,000 ETB</span>
+          </div>
+          <div class="ledger-divider" aria-hidden="true"></div>
+          <div class="ledger-item">
+            <span class="ledger-label">Daily Pace</span>
+            <span class="ledger-value">~1,667 ETB/day</span>
+          </div>
+        </div>
+
+        <div class="card calm-card">
+          <div class="card-header-row">
+            <svg class="icon-sm accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+              <line x1="4" y1="22" x2="4" y2="15" />
+            </svg>
+            <h2 class="card-title">90 days in the books</h2>
+          </div>
+          <p class="calm-copy">
+            All daily Telegram reminders have concluded. Take stock of your 90-day numbers, keep the habits that paid off, and carry that cadence into what comes next.
+          </p>
+        </div>
+      </section>
+
+      <footer class="screen-footer">
+        <span>All dates follow Africa/Addis_Ababa (UTC+3)</span>
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

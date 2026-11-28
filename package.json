@@ -1,0 +1,23 @@
+{
+  "name": "90-day-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "90 Day Challenge (150,000 ETB) Telegram Bot and Mini App on Vercel",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-client.mjs && tsc -p tsconfig.json --noEmit",
+    "dev": "node scripts/build-client.mjs && node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/dev-server.mjs",
+    "test": "node scripts/build-client.mjs && tsc -p tsconfig.test.json && node --test .tmp-test/tests/*.test.js",
+    "validate:messages": "tsc -p tsconfig.test.json && node --test .tmp-test/tests/messages.test.js",
+    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
