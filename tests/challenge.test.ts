@@ -65,10 +65,14 @@ test('midnight transitions use UTC+3 Africa/Addis_Ababa regardless of UTC date',
   const exactStart = getChallengeState(Date.parse('2026-11-30T21:00:00Z'));
   assert.equal(exactStart.phase, 'active');
   assert.equal(exactStart.addisDate, '2026-12-01');
-  assert.equal(exactStart.addisTime, '00:00');
+  assert.equal(exactStart.addisTime, '12:00 AM');
   assert.equal(exactStart.day, 1);
   assert.equal(exactStart.daysLeft, 89);
   assert.equal(exactStart.showStartedBanner, true);
+
+  // 2026-12-01 12:48:00 UTC == 2026-12-01 15:48:00 EAT -> 3:48 PM
+  const afternoon = getChallengeState(Date.parse('2026-12-01T12:48:00Z'));
+  assert.equal(afternoon.addisTime, '3:48 PM');
 
   // 2026-12-01 20:59:59 UTC == 2026-12-01 23:59:59 EAT (still Day 1 + banner)
   const endOfDay1 = getChallengeState(Date.parse('2026-12-01T20:59:59Z'));
@@ -100,14 +104,14 @@ test('DEV_DATE_OVERRIDE supports date-only pins, naive Addis datetimes, and zone
   assert.equal(pinned.kind, 'date-pin');
   const pinnedState = getChallengeState(pinned.timestampMs);
   assert.equal(pinnedState.addisDate, '2026-12-01');
-  assert.equal(pinnedState.addisTime, '08:00');
+  assert.equal(pinnedState.addisTime, '8:00 AM');
   assert.equal(pinnedState.day, 1);
 
   const naive = resolveDevDateOverride('2027-02-28T08:00:00', realMs);
   assert.equal(naive.kind, 'instant');
   const naiveState = getChallengeState(naive.timestampMs);
   assert.equal(naiveState.addisDate, '2027-02-28');
-  assert.equal(naiveState.addisTime, '08:00');
+  assert.equal(naiveState.addisTime, '8:00 AM');
   assert.equal(naiveState.day, 90);
 
   const zoned = resolveDevDateOverride('2026-11-30T21:00:00Z', realMs);

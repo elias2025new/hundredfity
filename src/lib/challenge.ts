@@ -48,6 +48,15 @@ export interface ChallengeState {
 }
 
 /**
+ * Formats 24-hour (hour, minute) as 12-hour standard time, e.g. "3:48 PM".
+ */
+export function formatTime12h(hour: number, minute: number): string {
+  const period = hour >= 12 ? 'PM' : 'AM';
+  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${hour12}:${String(minute).padStart(2, '0')} ${period}`;
+}
+
+/**
  * Converts a UTC timestamp into calendar parts in Africa/Addis_Ababa (UTC+3).
  * Never reads the host or browser local timezone.
  */
@@ -71,7 +80,7 @@ export function getAddisDateParts(now: Date | number = Date.now()): AddisDatePar
     second,
     epochDay,
     isoDate: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-    timeLabel: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+    timeLabel: formatTime12h(hour, minute),
   };
 }
 

@@ -5,9 +5,10 @@
   --text: #1c1917;
   --muted: #57534e;
   --border: color-mix(in srgb, var(--text) 13%, var(--surface));
-  --accent: #d03b1e;
+  --accent: #b45309;
   --accent-contrast: #ffffff;
-  --accent-tint: rgba(208, 59, 30, 0.1);
+  --accent-tint: rgba(180, 83, 9, 0.11);
+  --money: #047857;
   --track-bg: #ebe4d6;
 
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -22,9 +23,10 @@ html[data-theme='dark'] {
   --text: #faf7f2;
   --muted: #a8a29e;
   --border: color-mix(in srgb, var(--text) 14%, var(--surface));
-  --accent: #eb5e40;
+  --accent: #eaa228;
   --accent-contrast: #1c1917;
-  --accent-tint: rgba(235, 94, 64, 0.14);
+  --accent-tint: rgba(234, 162, 40, 0.14);
+  --money: #34d399;
   --track-bg: #3a332e;
 }
 
@@ -36,9 +38,10 @@ html[data-theme='dark'] {
     --text: #faf7f2;
     --muted: #a8a29e;
     --border: color-mix(in srgb, var(--text) 14%, var(--surface));
-    --accent: #eb5e40;
+    --accent: #eaa228;
     --accent-contrast: #1c1917;
-    --accent-tint: rgba(235, 94, 64, 0.14);
+    --accent-tint: rgba(234, 162, 40, 0.14);
+    --money: #34d399;
     --track-bg: #3a332e;
   }
 }
@@ -92,8 +95,8 @@ body {
 }
 
 .brand-mark {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
   background: var(--accent);
   color: var(--accent-contrast);
@@ -104,8 +107,8 @@ body {
 }
 
 .brand-mark svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .brand-title {
@@ -200,7 +203,7 @@ body {
 .hero-top-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -344,40 +347,44 @@ body {
   color: var(--muted);
 }
 
-.ledger-card {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-}
-
-.ledger-item {
+.goal-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+  gap: 14px;
+  padding: 20px 20px 24px;
 }
 
-.ledger-label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--muted);
-  letter-spacing: 0.02em;
+.goal-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.ledger-value {
+.goal-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.goal-number {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: clamp(2.65rem, 11vw, 3.45rem);
   font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
-.ledger-divider {
-  width: 1px;
-  height: 36px;
-  background: var(--border);
+.goal-currency {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4.5vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--money);
 }
 
 .message-card {
@@ -411,6 +418,7 @@ body {
   line-height: 1.6;
   color: var(--text);
   font-weight: 500;
+  white-space: pre-line;
 }
 
 .calm-copy {

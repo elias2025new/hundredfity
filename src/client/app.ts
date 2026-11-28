@@ -166,7 +166,7 @@ function computeEffectiveNowMs(): number {
 
 function render(state: ChallengeState): void {
   const addisClock = getEl<HTMLSpanElement>('addis-clock');
-  addisClock.textContent = `EAT ${state.addisTime}`;
+  addisClock.textContent = `${state.addisTime} EAT`;
 
   const devBadge = getEl<HTMLSpanElement>('dev-badge');
   devBadge.hidden = sync.overrideKind === 'none';
