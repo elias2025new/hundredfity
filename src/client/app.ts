@@ -64,88 +64,16 @@ function getEl<T extends HTMLElement>(id: string): T {
   return el as T;
 }
 
-function isValidHexColor(value?: string): value is string {
-  return Boolean(value && /^#[0-9a-fA-F]{6}$/.test(value));
-}
+const LIGHT_BG_COLOR = '#fdfbf7';
 
-function relativeLuminance(hex: string): number {
-  const r = parseInt(hex.slice(1, 3), 16) / 255;
-  const g = parseInt(hex.slice(3, 5), 16) / 255;
-  const b = parseInt(hex.slice(5, 7), 16) / 255;
-  const lin = (c: number) =>
-    c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-}
-
-function contrastRatio(hexA: string, hexB: string): number {
-  const lumA = relativeLuminance(hexA);
-  const lumB = relativeLuminance(hexB);
-  const lighter = Math.max(lumA, lumB);
-  const darker = Math.min(lumA, lumB);
-  return (lighter + 0.05) / (darker + 0.05);
-}
-
-function applyTheme(): void {
+function applyLightTheme(): void {
+  document.documentElement.setAttribute('data-theme', 'light');
   const tg = window.Telegram?.WebApp;
-  const prefersDark =
-    window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
-  const scheme: 'light' | 'dark' =
-    tg?.colorScheme === 'dark' || (!tg?.colorScheme && prefersDark)
-      ? 'dark'
-      : 'light';
-
-  const root = document.documentElement;
-  root.setAttribute('data-theme', scheme);
-
-  const tp = tg?.themeParams;
-  if (!tp) return;
-
-  const fallbackBg = scheme === 'dark' ? '#1c1917' : '#fdfbf7';
-  const fallbackSurface = scheme === 'dark' ? '#262220' : '#ffffff';
-  const fallbackText = scheme === 'dark' ? '#faf7f2' : '#1c1917';
-  const fallbackMuted = scheme === 'dark' ? '#a8a29e' : '#57534e';
-
-  const rawBg = isValidHexColor(tp.bg_color) ? tp.bg_color : null;
-  const rawSecondary = isValidHexColor(tp.secondary_bg_color)
-    ? tp.secondary_bg_color
-    : null;
-
-  // On Telegram, secondary_bg_color is the page canvas and bg_color is the card surface when both exist
-  const bg =
-    rawBg && rawSecondary && rawBg.toLowerCase() !== rawSecondary.toLowerCase()
-      ? rawSecondary
-      : (rawBg ?? fallbackBg);
-
-  const surfaceCandidate =
-    rawBg && rawSecondary && rawBg.toLowerCase() !== rawSecondary.toLowerCase()
-      ? rawBg
-      : (rawSecondary ?? fallbackSurface);
-
-  const surface =
-    surfaceCandidate.toLowerCase() !== bg.toLowerCase()
-      ? surfaceCandidate
-      : fallbackSurface;
-
-  const text =
-    isValidHexColor(tp.text_color) &&
-    contrastRatio(tp.text_color, surface) >= 4.5 &&
-    contrastRatio(tp.text_color, bg) >= 4.5
-      ? tp.text_color
-      : fallbackText;
-
-  const muted =
-    isValidHexColor(tp.hint_color) && contrastRatio(tp.hint_color, surface) >= 3.2
-      ? tp.hint_color
-      : fallbackMuted;
-
-  root.style.setProperty('--bg', bg);
-  root.style.setProperty('--surface', surface);
-  root.style.setProperty('--text', text);
-  root.style.setProperty('--muted', muted);
+  if (!tg) return;
 
   try {
-    tg?.setBackgroundColor?.(bg);
-    tg?.setHeaderColor?.(bg);
+    tg.setBackgroundColor?.(LIGHT_BG_COLOR);
+    tg.setHeaderColor?.(LIGHT_BG_COLOR);
   } catch {
     // Older Telegram WebApp clients ignore custom color calls
   }
@@ -272,18 +200,13 @@ function bootstrap(): void {
     try {
       tg.ready();
       tg.expand();
-      tg.onEvent?.('themeChanged', applyTheme);
+      tg.onEvent?.('themeChanged', applyLightTheme);
     } catch {
       // Ignore Telegram SDK initialization issues outside WebView
     }
   }
 
-  applyTheme();
-
-  if (window.matchMedia) {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    media.addEventListener?.('change', applyTheme);
-  }
+  applyLightTheme();
 
   updateView();
   void fetchRuntimeConfig();
